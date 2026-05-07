@@ -7,7 +7,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-function Dashboard({ children }: Props) {
+function SideBarLayout({ children }: Props) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -98,4 +98,4 @@ function NavItem({
   );
 }
 
-export default Dashboard;
+export default SideBarLayout;

@@ -1,12 +1,12 @@
 "use client";
 import CreateTaskModal from "@/components/CreateTaskModal";
-import Dashboard from "@/components/Dashboard";
 import Profile from "@/components/Profile";
 import Task, { TaskProp } from "@/components/Task";
 import { taskInfo } from "@/data/mocks";
 import api from "@/lib/axios";
-import { Play, Plus, Search, SidebarClose, SidebarOpen } from "lucide-react";
+import { Play, Plus, Search } from "lucide-react";
 import { useEffect, useState } from "react";
+import SideBarLayout from "@/components/SideBarLayout";
 
 function HomePage() {
   const [onFocus, setOnFocus] = useState(false);
@@ -30,7 +30,7 @@ function HomePage() {
   }, []);
 
   return (
-    <Dashboard>
+    <SideBarLayout>
       <div className="grid grid-cols-1 xl:grid-cols-6 gap-10 relative w-full">
         <div className="relative order-2 xl:order-1 xl:col-span-4">
           <h1 className="text-3xl text-zinc-500">Hello friend!</h1>
@@ -56,10 +56,11 @@ function HomePage() {
                 {tasks?.map((task, i) => (
                   <Task
                     key={`${task.id}-${task.name}`}
-                    id={i}
+                    id={task.id}
                     name={task.name}
                     description={task.description}
                     completed={task.completed}
+                    onDelete={fetchTasks}
                   />
                 ))}
               </div>
@@ -102,7 +103,7 @@ function HomePage() {
           fetchTasks={fetchTasks}
         />
       </div>
-    </Dashboard>
+    </SideBarLayout>
   );
 }
 
